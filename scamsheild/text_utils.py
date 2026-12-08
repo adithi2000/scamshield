@@ -9,11 +9,13 @@ URGENCY_WORDS = r"\b(?:urgent|immediately|blocked|suspended|today)\b"
 HTTP_PATTERN = r"\b(?:(https?://)|(www\.)|(bit\.ly))\b"
 
 def clean_text(text : str) -> str:
+    """Lowercase the text, trim both ends, and collapse all whitespace to single spaces."""
     cleaned = text.strip().lower().split()
     cleaned = " ".join(cleaned)
     return cleaned
 
 def extract_signals(text: str)-> dict[str, bool]:
+    """Return which scam signals (URL, OTP words, amount, urgency) appear in the text."""
     cleaned_text = clean_text(text)
     keys = ["has_url","has_otp_words","has_amount","has_urgency"]
     patterns = [HTTP_PATTERN,OTP_WORDS_PATTERN,AMOUNT_PATTERN,URGENCY_WORDS]
@@ -21,6 +23,7 @@ def extract_signals(text: str)-> dict[str, bool]:
     return checks
 
 def word_counts(messages: list[str]) -> dict[str, int]:
+    """Count how often each word appears across all messages, after cleaning them."""
     words = []
     word_count={}
     for message in messages:
