@@ -64,6 +64,7 @@ Create `scamshield/models.py` with two **dataclasses**:
     with a clear message
   - `confidence` must be between 0 and 1, otherwise raise `ValueError`
 - Make it `frozen=True`. A prediction shouldn't change after it's made.
+- https://docs.python.org/3/library/dataclasses.html
 
 ### In `if __name__ == "__main__":`
 - Create 3 `Message`s and print each one plus its `.signals()`
@@ -73,6 +74,37 @@ Create `scamshield/models.py` with two **dataclasses**:
 - Try to change `prediction.confidence = 0.5` and see what happens with `frozen=True`
 
 **Experiment again:** two dataclass `Message`s with the same values: is `==` True now? Why?
+
+
+: None = None (Type Annotation + Default/Initial Value)
+
+• What it means: Declares that the type is None and assigns None as its value.
+• In function signatures: When written as def func(x: None = None):, the parameter becomes optional and defaults to None if the caller omits it.
+• In variables or class attributes: When written as status: None = None, it initializes status to None right away while locking its static type to None
+
+A Python dataclass is a class decorator (@dataclass from the built-in dataclasses module) that automatically generates common boilerplate methods—like __init__(), __repr__(), and __eq__()—from type-annotated class fields. It lets you create structured, readable data containers without repetitive setup code while still working like a regular Python class where you can add your own methods. [1, 2, 3, 4] 
+## Quick Example
+
+from dataclasses import dataclass, field
+
+@dataclassclass Task:
+    title: str
+    done: bool = False
+    tags: list[str] = field(default_factory=list)
+t = Task("Write docs", tags=["python"])
+
+## Key Features
+
+* Auto-generated methods: Builds __init__, __repr__, and __eq__ automatically (plus optional ordering comparisons or __hash__). [2, 3, 5] 
+* Defaults & mutable safety: Supports default values directly, and uses field(default_factory=...) so mutable defaults like lists or dicts aren't shared across instances. [3, 6] 
+* Customization options: Supports frozen=True for read-only/immutable instances, __post_init__() for validation or derived values, and helper functions like asdict(), astuple(), and replace(). [1, 3] 
+* Full class support: You can still add custom methods, properties, or inheritance just like any standard class. [2] 
+
+For more details, check the [Python dataclasses documentation](https://docs.python.org/3/library/dataclasses.html) or the [Real Python Data Classes Guide](https://realpython.com/python-data-classes/). [1, 2] 
+If you tell me what you're building or what you want to do next (such as immutability, field() options, __post_init__, or comparing with NamedTuple or Pydantic), I can give you tailored examples and best practices.
+
+
+
 
 ## 4. DSA (30 min)
 - [ ] **Two Sum** if it isn't done yet
