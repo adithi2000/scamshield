@@ -1,0 +1,12 @@
+Big-O in 2 minutes
+Big-O describes how the work grows as the input grows. It doesn't measure seconds. It answers: "if I double the input, how much more work is there?"
+
+Big-O	Name	Example	1,000 items → steps
+O(1)	constant	dict lookup, x in my_set	1
+O(n)	linear	one loop over a list	1,000
+O(n log n)	—	sorting	~10,000
+O(n²)	quadratic	a loop inside a loop	1,000,000
+Ask two questions for every solution:
+
+Time: how many steps, in terms of n?
+Space: how much extra memory? (A new dict that can hold n items is O(n) space.)

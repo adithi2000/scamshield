@@ -111,7 +111,19 @@ naming a variable `list`, `dict`, `str`, `id` or `type` hides the real one.
 
 ---
 
-## 7. Redundant booleans
+## 7. Sets are unordered
+
+```python
+nums = [3, 1, 2]
+list(set(nums))              # might be [1, 2, 3], NOT guaranteed to keep the original order
+list(set(nums)) == nums      # ❌ can be False even with no duplicates
+len(set(nums)) == len(nums)  # ✅ compare sizes, not order
+```
+Never rely on the order of items that come out of a set (or of `list(set(x))`).
+
+---
+
+## 8. Redundant booleans
 
 | Instead of | Write |
 |---|---|

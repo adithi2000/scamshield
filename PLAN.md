@@ -43,6 +43,11 @@ I ask for help one rung at a time:
 5. **Code:** only for a small piece, and only after I've tried. I retype it myself
    and explain it back.
 
+### December 2026: DSA month
+For the rest of December, DSA comes first: **~2 h DSA** (learn a pattern, then solve
+problems with it) + **~1 h project**. Follow [dsa/ROADMAP.md](dsa/ROADMAP.md).
+From January, go back to the rhythm below.
+
 ### Daily rhythm (~3 hours a day)
 - **~1.5 h:** lesson + exercises (Python, then the project)
 - **~45 min:** DSA (starting in week 2, once loops and lists are comfortable)
