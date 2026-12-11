@@ -123,7 +123,24 @@ Never rely on the order of items that come out of a set (or of `list(set(x))`).
 
 ---
 
-## 8. Redundant booleans
+## 8. Negative indexes wrap around (silent bug)
+
+```python
+nums = [10, 20, 30]
+nums[-1]    # 30  ← the LAST element, not an error
+```
+So "compare with the previous element" needs a guard:
+```python
+if m > 0 and nums[m] == nums[m - 1]:   # ✅ at m = 0 there is no previous element
+    continue
+```
+Without `m > 0`, at `m = 0` Python compares `nums[0]` with `nums[-1]` (the last one).
+In 3Sum on `[0, 0, 0]` that wrongly skips the first 0 → returns `[]` instead of `[[0, 0, 0]]`.
+No error is raised, just a wrong answer.
+
+---
+
+## 9. Redundant booleans
 
 | Instead of | Write |
 |---|---|

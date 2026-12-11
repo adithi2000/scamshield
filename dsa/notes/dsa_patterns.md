@@ -52,14 +52,42 @@ e.g. O(n · k log k), not just O(n log n).
 
 ---
 
-## 5. Testing habits
+## 5. Edge cases: how to find them BEFORE they find me ⭐
 
-Always test beyond the given examples:
-- **Empty** input `[]` and **one** element `[5]`
-- **Duplicates** `[3, 3]`
-- **Zeros and negatives** `[0, 4, 3, 0]`, `[-1, -2, -3]`
-- **Unsorted** input `[3, 1, 2]` (caught my `list(set())` bug)
-- The answer at the **start** and at the **end** of the list
+Passing the given examples proves very little. The examples are usually the *easy* cases.
+Before coding (and again before submitting), go through this checklist **out loud**:
+
+### 1. Read the constraints
+- Min / max **length** (can it be empty? exactly the minimum, like 3 in 3Sum?)
+- Value **range** (negatives? zero? huge numbers?)
+- **Max size** → which complexity is allowed (n = 3000 → O(n²) is fine, O(n³) isn't;
+  n = 10⁵ → you need about O(n log n) or better)
+- Is the input **sorted**? Are values **unique**? (If it doesn't say, assume **not**.)
+
+### 2. The usual suspects
+| Edge case | Example | Bug it catches |
+|---|---|---|
+| Empty / minimum size | `[]`, `""`, `[5]`, exactly 3 items | wrong early returns, index errors |
+| **Duplicates** | `[3, 3]`, `[0,0,0,0]`, `[-2,0,0,2,2]` | repeated answers, "using the same element twice" |
+| All the same | `[0]*3000` | infinite loops, repeated work |
+| Zeros and negatives | `[0,4,3,0]`, `[-1,-2,-3]` | sign mistakes, wrong comparisons |
+| Unsorted | `[3, 1, 2]` | relying on order (`list(set())`) |
+| Answer at the start / end | target pair at index 0 or the last index | off-by-one in loops |
+| Ties | two numbers with the same count | counting buckets instead of items |
+| Nothing found | no valid pair / triplet | returning garbage instead of `[]` |
+| **Large input** | max size, random values | hidden O(n) checks → TLE |
+
+### 3. Habits
+- **Trace one tricky case by hand** on paper before running.
+- **Predict the output** before running each test. A surprise means a bug, or a gap in understanding.
+- Put the edge cases in `__main__` **and keep them**; they guard against old bugs coming back.
+- If a big test is slow, look for **hidden loops**: `in list`, `list.index`, `.count`,
+  slicing, `sorted()` inside a loop.
+- If the problem statement is unclear, **ask** (in an interview) or check every example
+  against your understanding (on LeetCode).
+
+This applies at work too: before calling a task "done", ask
+*"what input would break this?"*, and try it.
 
 ---
 
@@ -72,3 +100,6 @@ Always test beyond the given examples:
 | 242 | Valid Anagram | Hashing (counts) | O(n) / *?* | same letters **and** same counts; length check first |
 | 49 | Group Anagrams | Hashing (signature key) | *?* | sorted letters as a tuple/string key |
 | 347 | Top K Frequent Elements | Hashing + bucket sort | O(n) / O(n) | count → buckets by count → walk from high to low 🔁 |
+| 125 | Valid Palindrome | Two pointers (opposite ends) | O(n) / O(1) | skip non-alphanumerics; compare lowercase |
+| 167 | Two Sum II | Two pointers (sorted) | O(n) / O(1) | too small → left++, too big → right-- |
+| 15 | 3Sum | Sort + fix one + two pointers | O(n²) / O(n) | record → move both → skip duplicates 🔁 |

@@ -92,13 +92,68 @@ O(n log n) **and** loses the original indices, so hashing is usually better ther
   which is wrong for "two different elements" problems.
 - **Forgetting to move a pointer** in some branch → infinite loop.
 - **1-indexed answers** (Two Sum II): add 1 to the indices.
+- **A line at the wrong indentation:** a pointer move placed under the `while` instead of
+  inside one branch runs on **every** step and skips pairs. In Python, indentation is logic.
+- **Every branch must move a pointer**, including the "found it" branch, or the loop never ends.
+- **Hidden slow checks:** `x not in some_list` inside a loop is O(len(list)) each time
+  (3Sum: O(n² × k) → TLE). Avoid duplicates by **skipping with pointers**, or use a **set**.
 
 ---
 
-## 7. Problems
+## 7. Complexity: nested loops don't always multiply (amortised analysis)
+
+```python
+while left < right:
+    ...
+    while left < right and nums[left] == nums[left - 1]:   # inner skip loop
+        left += 1
+```
+Looks like an extra loop, but for one outer iteration:
+- `left` only moves **right**, `right` only moves **left**, and they stop when they meet,
+- so **all** the moves together (main loop + skip loop) are at most **n**.
+
+The skip loop doesn't add work. It takes steps the main loop would have taken anyway.
+**Ask: "in total, how many times can the inner code run?"**, not "how many loops are there?"
+If the inner loop moves a pointer that **never goes back**, its total is bounded by n.
+(The same idea makes sliding window O(n).)
+
+---
+
+## 8. Problems
 
 ### Valid Palindrome (LeetCode #125)
-*(fill in after solving: approach, time / space, gotchas)*
+- Pointers at both ends; **skip** non-alphanumeric characters; compare lowercase.
+- Skipping with `continue` brings you back to the `while left < right` check, so a pointer
+  can never run off the end.
+- Space: building a cleaned copy (`s.lower()`, `casefold()`, `strip()`, `s[::-1]`) is **O(n)**.
+  For **O(1)**, work on the original string and lowercase only the two characters compared.
+- OA variant: "no `isalnum()` / `lower()`" → write helpers with character ranges
+  (`"a" <= c <= "z"`, see `notes/python_builtins.md` §1b).
+- Edge cases: `" "` and `".,"` → True (nothing left = palindrome); `"0P"` → False.
 
 ### Two Sum II (LeetCode #167)
-*(fill in after solving)*
+- Sorted input → too small: `left += 1`; too big: `right -= 1`; equal: return `[left+1, right+1]`.
+- Time O(n), space **O(1)** (the reason it exists: hashmap Two Sum is O(n) space).
+- Use `if / elif / else`: the three cases are mutually exclusive.
+- No special case needed for length 2; the loop already handles it.
+
+### 3Sum (LeetCode #15) ⭐
+**Reduce to a known problem:** sort → fix `nums[m]` → Two Sum II on the rest with
+target `-nums[m]`.
+
+On a match: **record → move both → skip equal `left` values.**
+- **Move both:** any other pair with the same left value needs the same right value
+  (that's the same triplet), so new pairs must be strictly inside.
+- **Don't `break`:** one fixed number can have several pairs.
+- **No duplicate triplets**, without searching the result list:
+  1. skip a repeated fixed number: `if m > 0 and nums[m] == nums[m-1]: continue`
+     (`m > 0` because `nums[-1]` is the **last** element, see gotchas §8)
+  2. after a match: `while left < right and nums[left] == nums[left-1]: left += 1`
+- Time **O(n²)**: sort O(n log n) + n outer iterations × O(n) pointer moves (amortised).
+  Space: `sorted()` makes a copy → O(n) (`nums.sort()` in place avoids it); output not counted.
+
+**My bug journey (worth remembering):** ignored the fixed number → `break` after the first
+match → infinite loop (no move on match) → wrong direction (`sum_ > 0` instead of `> target`)
+→ move lines at the wrong indentation → `not in result` was O(k) → TLE → removed it but
+duplicates came back → added the `left` skip ✅. Test with **duplicates and big inputs**,
+not just the examples.

@@ -46,7 +46,7 @@ medium problems with them.
 ### Two Pointers
 - [x] ⭐ 125 Valid Palindrome
 - [x] ⭐ 167 Two Sum II (sorted input)
-- [ ] ⭐ 15 3Sum
+- [x] ⭐ 15 3Sum
 - [ ] ☆ 11 Container With Most Water
 
 ### Sliding Window
