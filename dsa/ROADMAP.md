@@ -39,13 +39,13 @@ medium problems with them.
 - [x] ⭐ 217 Contains Duplicate
 - [ ] ⭐ 242 Valid Anagram
 - [ ] ⭐ 49 Group Anagrams
-- [x] ⭐ 347 Top K Frequent Elements — 🔁 redo from scratch on Dec 11 and on revision day (needed help: meaning of k, bucket loop)
+- [x] ⭐ 347 Top K Frequent Elements — 🔁 redo ✅ Dec 11 (solved alone) · redo again on revision day
 - [ ] ⭐ 238 Product of Array Except Self (prefix/suffix idea)
 - [ ] ☆ 128 Longest Consecutive Sequence
 
 ### Two Pointers
-- [ ] ⭐ 125 Valid Palindrome
-- [ ] ⭐ 167 Two Sum II (sorted input)
+- [x] ⭐ 125 Valid Palindrome
+- [x] ⭐ 167 Two Sum II (sorted input)
 - [ ] ⭐ 15 3Sum
 - [ ] ☆ 11 Container With Most Water
 

@@ -39,6 +39,40 @@ sorted(counts.items(), key=lambda kv: kv[1]) # dict pairs by value
 
 ---
 
+## 1b. Characters as numbers: `ord()` and `chr()` (for "no built-ins allowed" rounds)
+
+```python
+ord("a")   # 97     character → its number code
+chr(97)    # 'a'    number code → character
+```
+
+| Characters | Codes | Note |
+|---|---|---|
+| `'0'`–`'9'` | 48–57 | consecutive |
+| `'A'`–`'Z'` | 65–90 | consecutive |
+| `'a'`–`'z'` | 97–122 | consecutive |
+| `' '` (space) | 32 | upper → lower = **+32** |
+
+Because each range is consecutive, you can **compare characters directly**. Python
+compares strings by these codes, so you don't even need `ord()`:
+```python
+"a" <= c <= "z"          # is c a lowercase letter?
+"0" <= c <= "9"          # is c a digit?
+```
+
+Handy tricks:
+```python
+ord(c) - ord("a")        # letter → 0..25  (index into a list of 26 counts)
+ord(c) - ord("0")        # digit char → its number:  '7' → 7
+chr(ord(c) + 32)         # 'A'..'Z' → 'a'..'z'  (only if c is uppercase!)
+```
+
+**Why OAs ban `isalnum()` / `lower()`:** they want to see that you understand characters are
+just numbers in ranges, and can write a small helper yourself (e.g. `is_alnum(c)`,
+`to_lower(c)`). Write those helpers first, then the main logic stays clean.
+
+---
+
 ## 2. Dict views: `.keys()`, `.values()`, `.items()`
 
 ```python
