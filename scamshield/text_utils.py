@@ -1,12 +1,13 @@
 import re
 
 
-OTP_WORDS_PATTERN = r"\b(?:otp|pin|password|cvv)\b"
+OTP_WORDS_PATTERN = r"\b(?:otp|m?pin|password|cvv)\b"
 # ?: group and match to all, | is a lower precedence operator
 #?! and ?!< -> negative look ahead and negative look behind 
 AMOUNT_PATTERN = r"(?:\b(?:rs|inr)|₹)(\.?)(\s*)\d+"
 URGENCY_WORDS = r"\b(?:urgent|immediately|blocked|suspended|today)\b"
 HTTP_PATTERN = r"\b(?:(https?://)|(www\.)|(bit\.ly))\b"
+SAFETY_WARNING_KEYWORDS = r"\b(?:do not|don['’]t|dont|never|not to)\s+(?:asks?|share|disclose|click|pay|give)\b"
 
 def clean_text(text : str) -> str:
     """Lowercase the text, trim both ends, and collapse all whitespace to single spaces."""
@@ -17,8 +18,8 @@ def clean_text(text : str) -> str:
 def extract_signals(text: str)-> dict[str, bool]:
     """Return which scam signals (URL, OTP words, amount, urgency) appear in the text."""
     cleaned_text = clean_text(text)
-    keys = ["has_url","has_otp_words","has_amount","has_urgency"]
-    patterns = [HTTP_PATTERN,OTP_WORDS_PATTERN,AMOUNT_PATTERN,URGENCY_WORDS]
+    keys = ["has_url","has_otp_words","has_amount","has_urgency","has_safety_check"]
+    patterns = [HTTP_PATTERN,OTP_WORDS_PATTERN,AMOUNT_PATTERN,URGENCY_WORDS,SAFETY_WARNING_KEYWORDS]
     checks = {keys[i]: True if re.search(patterns[i],cleaned_text) else False for i in range(len(keys))}
     return checks
 

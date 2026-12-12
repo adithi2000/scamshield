@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from text_utils import extract_signals,clean_text
+from scamshield.text_utils import extract_signals,clean_text
 
 DECISION_WORDS = frozenset(["ALLOW", "WARN", "BLOCK"])
 @dataclass
@@ -35,3 +35,7 @@ class Prediction:
             raise ValueError(f"confidence {self.confidence} not a number between 0 and 1")
         
 
+if __name__ == "__main__":
+    msg = Message(text="hi this is abc")
+    msg.cleaned()
+    print(msg.signals())
