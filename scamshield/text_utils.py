@@ -16,7 +16,8 @@ def clean_text(text : str) -> str:
     return cleaned
 
 def extract_signals(text: str)-> dict[str, bool]:
-    """Return which scam signals (URL, OTP words, amount, urgency) appear in the text."""
+    """Return which signals appear in the text: URL, OTP words, amount, urgency,
+    and a safety warning such as "do not share" or "never asks"."""
     cleaned_text = clean_text(text)
     keys = ["has_url","has_otp_words","has_amount","has_urgency","has_safety_check"]
     patterns = [HTTP_PATTERN,OTP_WORDS_PATTERN,AMOUNT_PATTERN,URGENCY_WORDS,SAFETY_WARNING_KEYWORDS]
