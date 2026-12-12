@@ -50,8 +50,8 @@ medium problems with them.
 - [ ] ☆ 11 Container With Most Water
 
 ### Sliding Window
-- [ ] ⭐ 121 Best Time to Buy and Sell Stock
-- [ ] ⭐ 3 Longest Substring Without Repeating Characters
+- [x] ⭐ 121 Best Time to Buy and Sell Stock
+- [x] ⭐ 3 Longest Substring Without Repeating Characters
 - [ ] ☆ 424 Longest Repeating Character Replacement
 - [ ] ☆ 567 Permutation in String
 

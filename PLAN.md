@@ -84,7 +84,7 @@ with a few extra signals (links, amounts, urgency).
 | **B** | Working with data: files, pandas, regex, git | week 3 |
 | **C** | First ML: dataset + baselines | weeks 4–5 |
 | **D** | Transformers: Laya + fine-tuning | weeks 6–7 |
-| **E** | LLM judge + decision cascade | weeks 8–9 |
+| **E** | LLM judge + decision cascade + RAG + agentic flow | weeks 8–10 |
 | **F** | Ship it: API, tests, Docker, README | week 10 |
 | **DSA** | Runs alongside every stage: ~1 problem/day from week 2 | the whole time |
 
@@ -293,6 +293,25 @@ results in 3 minutes without notes.
   the threshold, call the LLM judge → if still unsure, WARN. Tune thresholds on val.
 - **Done when:** a report shows the % of messages handled by the fast model vs. the
   LLM, the false-allow rate, and macro-F1.
+
+### E4 — RAG: retrieval-augmented LLM judge
+- **Build:** embed every labelled training message (small local embedding model, CPU is fine);
+  for a new message, **retrieve the 5 most similar labelled examples** and put them in the
+  LLM judge's prompt as context ("here are similar known messages and their intents").
+- **Learn:** embeddings, cosine similarity, vector search (do it with NumPy first, then try a
+  library like FAISS or Chroma), top-k retrieval (heap pattern from DSA!), prompt context limits.
+- **Done when:** the results table compares the LLM judge **with vs. without** retrieval.
+
+### E5 — Agentic flow: the LLM decides which tools to use
+- **Build:** give the LLM **tools** it can choose to call before deciding:
+  `extract_signals(text)`, `check_url(url)` (e.g. known-bad domain list, shortener detection),
+  `lookup_sender(sender)` (known scam senders), `retrieve_similar(text)` (from E4).
+  Write the agent loop yourself first (model → tool call → result → model → … → final JSON),
+  with a step limit; then optionally rebuild it as a graph with LangGraph.
+- **Learn:** tool/function calling, agent loops, state, stopping conditions, cost per message,
+  when an agent is worth it vs. a fixed pipeline.
+- **Done when:** a few hard messages show the agent's tool calls + reasoning (a trace),
+  and the results table includes the agent's accuracy, latency and cost.
 
 ---
 

@@ -3,6 +3,7 @@
 Pattern notes:
 - [Hashing](hashing.md)
 - [Two pointers](two_pointers.md)
+- [Sliding window](sliding_window.md)
 
 ---
 
@@ -103,3 +104,5 @@ This applies at work too: before calling a task "done", ask
 | 125 | Valid Palindrome | Two pointers (opposite ends) | O(n) / O(1) | skip non-alphanumerics; compare lowercase |
 | 167 | Two Sum II | Two pointers (sorted) | O(n) / O(1) | too small → left++, too big → right-- |
 | 15 | 3Sum | Sort + fix one + two pointers | O(n²) / O(n) | record → move both → skip duplicates 🔁 |
+| 121 | Best Time to Buy and Sell Stock | Sliding window / running min | O(n) / O(1) | track the lowest price so far; profit = price - lowest |
+| 3 | Longest Substring Without Repeating Characters | Sliding window (variable) + set | O(n) / O(min(n, alphabet)) | check the set before adding; shrink from the left 🔁 |
