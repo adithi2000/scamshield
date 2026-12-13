@@ -4,6 +4,7 @@ Pattern notes:
 - [Hashing](hashing.md)
 - [Two pointers](two_pointers.md)
 - [Sliding window](sliding_window.md)
+- [Prefix sum](prefix_sum.md)
 
 ---
 
@@ -106,3 +107,5 @@ This applies at work too: before calling a task "done", ask
 | 15 | 3Sum | Sort + fix one + two pointers | O(n²) / O(n) | record → move both → skip duplicates 🔁 |
 | 121 | Best Time to Buy and Sell Stock | Sliding window / running min | O(n) / O(1) | track the lowest price so far; profit = price - lowest |
 | 3 | Longest Substring Without Repeating Characters | Sliding window (variable) + set | O(n) / O(min(n, alphabet)) | check the set before adding; shrink from the left 🔁 |
+| 238 | Product of Array Except Self | Prefix + suffix product | O(n) / O(n) | both exclude i; edges = 1; look back (i-1), not forward 🔁 |
+| 11 | Container With Most Water | Two pointers (opposite ends, unsorted) | O(n) / O(1) | move the SHORTER line; compare heights, not indexes; width = right - left |

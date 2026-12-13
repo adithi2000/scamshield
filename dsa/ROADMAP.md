@@ -21,6 +21,7 @@ medium problems with them.
 | "have I seen it?", counts, pairs that add up, grouping | **Hashing** (dict / set) |
 | sorted array, pair/triplet with a target sum, palindrome, compare from both ends | **Two pointers** |
 | longest / shortest **contiguous** substring or subarray with a condition | **Sliding window** |
+| sum of a range i..j, "everything except i", subarray sum = k | **Prefix sum** (+ suffix, + hashmap) |
 | matching brackets, "next greater/smaller", undo, nested structure | **Stack** |
 | sorted input, "find the minimum X such that…", O(log n) required | **Binary search** |
 | linked nodes, reverse, cycle, middle, merge | **Linked list** (fast/slow pointers) |
@@ -37,17 +38,17 @@ medium problems with them.
 ### Arrays & Hashing
 - [x] ⭐ 1 Two Sum
 - [x] ⭐ 217 Contains Duplicate
-- [ ] ⭐ 242 Valid Anagram
-- [ ] ⭐ 49 Group Anagrams
+- [x] ⭐ 242 Valid Anagram
+- [x] ⭐ 49 Group Anagrams
 - [x] ⭐ 347 Top K Frequent Elements — 🔁 redo ✅ Dec 11 (solved alone) · redo again on revision day
-- [ ] ⭐ 238 Product of Array Except Self (prefix/suffix idea)
+- [x] ⭐ 238 Product of Array Except Self (prefix/suffix idea)
 - [ ] ☆ 128 Longest Consecutive Sequence
 
 ### Two Pointers
 - [x] ⭐ 125 Valid Palindrome
 - [x] ⭐ 167 Two Sum II (sorted input)
 - [x] ⭐ 15 3Sum
-- [ ] ☆ 11 Container With Most Water
+- [x] ☆ 11 Container With Most Water
 
 ### Sliding Window
 - [x] ⭐ 121 Best Time to Buy and Sell Stock

@@ -40,6 +40,31 @@ Looking for two numbers that add up to `target` in a **sorted** array:
 
 Each move **rules out** a whole group of pairs that can never work, so one pass is enough.
 
+### No sorted array? You still need a reason to move ⭐
+Two pointers doesn't really need **sorted** input. It needs a **rule that says which pointer
+is safe to move**: one that throws away only pairs that can't be the answer.
+- Sorted pair-sum (#167): the sorted order gives the rule (too small → left, too big → right).
+- Palindrome (#125): the rule is "both ends must match", so move both.
+- **Container (#11):** the array is **not sorted**. The rule comes from the formula itself (see below).
+
+### Container With Most Water (#11): why move the shorter line?
+`area = (right - left) × min(height[left], height[right])`
+
+**My idea:** if `height[left] < height[right]`, move left in the hope of finding a taller line;
+otherwise move right. ✅ Correct, and here's **why it's safe**:
+
+Say the left line is the shorter one. Pair it with **any** line inside (closer to it):
+- the **width gets smaller** (always, moving inward)
+- the **height can't go up**: it's still capped by `min(…)`, and the left line is already the cap
+
+→ Every other pair using this short left line is **worse or equal** to the current one.
+So the current area is the **best it can ever do**. Record it and throw that line away (`left += 1`).
+
+Moving the **taller** line can never help: the width shrinks, and the height is still stuck at the short line.
+
+**Equal heights:** move either one (or both). Neither line can do better with anything inside,
+because the height is capped at that value and the width only shrinks.
+
 ### Used for
 - Pair with a target sum in a **sorted** array (Two Sum II)
 - **Palindrome** checks (compare from both ends)
@@ -157,3 +182,19 @@ match → infinite loop (no move on match) → wrong direction (`sum_ > 0` inste
 → move lines at the wrong indentation → `not in result` was O(k) → TLE → removed it but
 duplicates came back → added the `left` skip ✅. Test with **duplicates and big inputs**,
 not just the examples.
+
+### Container With Most Water (LeetCode #11) ✅ Dec 13
+**Code:** [`dsa/container_water.py`](../container_water.py)
+- Two pointers from both ends; the array is **not sorted**. The "move rule" comes from the formula (see §2).
+- `area = (right - left) * min(height[left], height[right])`; keep the best.
+- Move the **shorter** line. Equal heights → move either.
+- Time **O(n)**, space **O(1)**.
+
+**My bugs (worth remembering):**
+1. `min(...)**2`: a square, but the container is a **rectangle** (width × height).
+2. `left - right`: a negative width → negative area → silently returns 0. Width = `right - left`.
+3. `if left < right`: compared **indexes**, which is always True inside the loop → only ever moved left.
+   Compare the **values**: `height[left] < height[right]`.
+
+**Lesson:** when a condition is always True inside the loop, it's comparing the wrong thing.
+Trace a small example by hand (`[8,7,2,1]`) to catch it.
