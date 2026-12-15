@@ -125,6 +125,58 @@ maximum** (like counts ≤ n). Use them as positions instead of sorting.
 
 ---
 
+## 3d. Longest Consecutive Sequence (LeetCode #128): "only start at the beginning" ⭐
+
+Unsorted numbers, longest run like 1,2,3,4. Must be **O(n)**, so sorting (O(n log n)) is out.
+
+**Idea:**
+1. Put every number in a **set** → "is x there?" is O(1).
+2. For each `x`: if `x - 1` is in the set, **skip it**. x isn't the start of a run, and
+   a smaller number will count it.
+3. If `x - 1` is **not** in the set, x **starts** a run → count up: `x+1`, `x+2`, … until one is missing.
+4. Keep the best length.
+
+```
+set = {100, 4, 200, 1, 3, 2}
+100 → 99? no  → start → 101? no              → 1
+4   → 3? yes  → skip
+1   → 0? no   → start → 2 ✓ 3 ✓ 4 ✓ 5 ✗     → 4 ✅
+2, 3 → skip (1 and 2 exist below them)
+```
+
+**In plain words: pick a number, then keep asking the set questions.**
+1. "Is `x-1` in the set?" (one question) → yes: skip, x is in the middle of a run · no: x is a **start**
+2. "Is `x+1` in the set? `x+2`? `x+3`?" (keep asking) → count while yes, stop at the first no
+The set never changes; you only **ask** it things, and each question is O(1).
+
+**Tip:** loop over the **set**, not the original list. With duplicates (`[1,1,1,2,3]`), looping
+over the list would count the run from `1` three times.
+
+**Why O(n) with a loop inside a loop:** each number is counted **once**, inside the run that
+starts below it. Total inner steps across all starts ≤ n (amortised, like 3Sum's skip loop).
+Without the start check it becomes O(n²): from 1 you count 1-4, from 2 you count 2-4 again…
+
+**My first idea:** map each number to its neighbours (99 → 100, 101 → 100) and build runs as
+numbers arrive. It works in principle, but when a number **bridges two runs** (`[1, 3, 2]`: 2 joins
+[1] and [3]) you must merge them, which gets messy and slow. Fill the set **first**, then ask questions.
+
+**Reusable idea:** "**Only start work at the beginning of something.**" If starting from every
+element repeats work, find a cheap check that says where a group begins.
+
+> I couldn't think of this one myself. That's normal: it's a learned trick. 🔁 Redo in 3 days.
+
+**Code:** [`dsa/longest_consequtive_seq_sw.py`](../longest_consequtive_seq_sw.py) ✅ Dec 15
+
+**My bugs:**
+1. No `break` at the first missing number → counted every `n+i` in the set, even after a gap
+   (`[1,3,5]` gave 2). The given examples had no gaps, so they passed anyway. **Test with gaps.**
+2. No start check → O(n²) → TLE. Timing proved it: 2000 → 0.48 s, 4000 → 1.87 s, 8000 → 7.48 s
+   (2× the input = 4× the time). After adding `if n - 1 in set_nums: continue`, 100,000 numbers took 0.047 s.
+
+**Habit:** suspect O(n²)? **Double the input and time it.** If the time doubles it's O(n); if it quadruples, O(n²).
+
+---
+
 ## Hashing family: summary
 
 **The common thread:** a dict/set turns a slow search (loop inside a loop) into an **O(1) lookup**.

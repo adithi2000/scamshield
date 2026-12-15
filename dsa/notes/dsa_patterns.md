@@ -119,3 +119,4 @@ This applies at work too: before calling a task "done", ask
 | 238 | Product of Array Except Self | Prefix + suffix product | O(n) / O(n) | both exclude i; edges = 1; look back (i-1), not forward 🔁 |
 | 11 | Container With Most Water | Two pointers (opposite ends, unsorted) | O(n) / O(1) | move the SHORTER line; compare heights, not indexes; width = right - left |
 | 567 | Permutation in String | Sliding window (FIXED size) + dict of counts | O(n) / O(1) (≤26 keys) | permutation = same counts; del key at 0 before comparing; same template as #3 with if instead of while |
+| 128 | Longest Consecutive Sequence | Hashing (set) + "only start at the beginning" | O(n) / O(n) | skip n if n-1 in set (continue); stop counting at the first gap (break); loop over the set 🔁 |

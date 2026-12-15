@@ -42,7 +42,7 @@ medium problems with them.
 - [x] ⭐ 49 Group Anagrams
 - [x] ⭐ 347 Top K Frequent Elements — 🔁 redo ✅ Dec 11 (solved alone) · redo again on revision day
 - [x] ⭐ 238 Product of Array Except Self (prefix/suffix idea)
-- [ ] ☆ 128 Longest Consecutive Sequence
+- [x] ☆ 128 Longest Consecutive Sequence
 
 ### Two Pointers
 - [x] ⭐ 125 Valid Palindrome
@@ -57,6 +57,7 @@ medium problems with them.
 - [x] ☆ 567 Permutation in String
 
 **Revision day (Dec 16):** redo 🔁 1, 49, 15, 3 from scratch without notes.
+**Dec 18–19:** redo 🔁 128 Longest Consecutive Sequence (learned trick, Dec 15).
 
 ---
 
