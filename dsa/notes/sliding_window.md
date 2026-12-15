@@ -138,6 +138,9 @@ Only "**return all** permutations" (#46) means generating them → **backtrackin
 - Window length off by one: it's `right - left + 1`.
 - Updating `best` **before** the window is valid again.
 - Recomputing the whole window each step (turns O(n) back into O(n·k)).
+- **Forgetting `left += 1` inside the shrink `while`:** the window length never changes, so the
+  condition never becomes False → infinite loop (shows up as TLE). Habit: in every `while`,
+  point to the line that makes the condition False (#424).
 
 ---
 
@@ -175,3 +178,15 @@ Only "**return all** permutations" (#46) means generating them → **backtrackin
   (or use `Counter` for both sides, which ignores zero counts when compared, Python 3.10+).
 - `len(s1) > len(s2)` needs no special case: the window never fills → `False`.
 - Time **O(n)**, space **O(1)**: at most 26 keys (lowercase only), so each dict comparison is O(26).
+
+### Longest Repeating Character Replacement (LeetCode #424) ✅ Dec 15
+**Code:** [`dsa/char_replacement.py`](../char_replacement.py)
+- `k` = **budget of changes**: how many "wrong" letters a window may contain.
+- Changes needed = `window length - count of the most frequent letter`.
+  Keep the most frequent letter, because that needs the fewest changes
+  (`AABA`: keep A → 1 change; keep B → 3 changes).
+- Valid ⇔ changes needed `<= k`. Same variable-size template as #3: grow right, `while` invalid → shrink.
+- Time **O(26·n) = O(n)**, space **O(1)** (≤ 26 keys).
+- **My bug:** forgot `left += 1` in the while → infinite loop → TLE.
+- ☆ Later: the famous trick of keeping `max_freq` as a variable that never decreases
+  (no `max()` each step). Look at it only once this version feels easy.
