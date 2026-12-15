@@ -107,6 +107,19 @@ This applies at work too: before calling a task "done", ask
 LeetCode says "subarray", "anagram", "sorted". OA questions say "a delivery truck", "server logs",
 "a shopkeeper's prices". **Same patterns, disguised.** Process for every OA question:
 
+### Step 0: Long story? Don't read it first ⭐
+Read in this order:
+1. **Input format**: what do I get? (array? string? grid? n and k?)
+2. **Output format**: what do I return? (one number / yes-no / list) → the "find ___" part
+3. **Sample input → output: solve it BY HAND.** "How did they get 7 from this?" often reveals
+   the rule faster than the story does.
+4. **Now skim the story** for the **one rule sentence**: look for *must, at most, maximum, minimum,
+   such that, consecutive, each*. Names, shops and trucks are decoration.
+
+Example: *"Ravi runs a bakery… the longest stretch of days where total sales never exceeded his budget K"*
+→ input: n, K, array · output: a length · rule: longest **consecutive** days with sum ≤ K
+→ **longest contiguous subarray with sum ≤ K** → sliding window.
+
 ### Step 1: Translate the story into plain data (2–3 min, on paper)
 Strip the story. Write one line: **"Given ___ (array / string / grid / pairs), find ___ (max / count / yes-no)."**
 | Story says… | Usually means… |
