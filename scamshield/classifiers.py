@@ -27,7 +27,7 @@ INTENT_DECISION = {
     # --- single strong signals: warn only (could be genuine) ---
     "has_otp_words only": ("steal_otp", "WARN", "Mentions OTP/PIN, could be a genuine OTP alert"),
     "prize_scam only": ("prize_lottery_scam", "WARN", "Prize or reward words, could be a real promotion"),
-    "has_otp_words and price_scam": ("price_lottery_scam", "BLOCK", "Prize or reward words, could be a real promotion")
+    "has_otp_words and prize_scam": ("prize_lottery_scam", "BLOCK", "Prize or reward words, could be a real promotion")
 
 }
 
@@ -104,7 +104,7 @@ class KeywordClassifier(BaseClassifier):
             return result
 
         if has_otp_words and prize_scam and not has_safety_check:
-                    intent, decision,reason = INTENT_DECISION["has_otp_words and price_scam"]
+                    intent, decision,reason = INTENT_DECISION["has_otp_words and prize_scam"]
                     confidence = prize_scam
                     result = Prediction(intent=intent,decision=decision,confidence=confidence,reason=reason)
                     return result
@@ -155,7 +155,7 @@ class KeywordClassifier(BaseClassifier):
         return result
 
 
-class AlwayAllowClassifier(BaseClassifier):
+class AlwaysAllowClassifier(BaseClassifier):
 
     def predict(self, message: Message) -> Prediction:
         allow_pred =Prediction(intent="personal_chat",decision='ALLOW',confidence=1.0,reason="baseline: always allow")
