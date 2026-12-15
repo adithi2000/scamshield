@@ -165,7 +165,7 @@ element repeats work, find a cheap check that says where a group begins.
 
 > I couldn't think of this one myself. That's normal: it's a learned trick. 🔁 Redo in 3 days.
 
-**Code:** [`dsa/longest_consequtive_seq_sw.py`](../longest_consequtive_seq_sw.py) ✅ Dec 15
+**Code:** [`dsa/hashing/longest_consecutive.py`](../hashing/longest_consecutive.py) ✅ Dec 15
 
 **My bugs:**
 1. No `break` at the first missing number → counted every `n+i` in the set, even after a gap

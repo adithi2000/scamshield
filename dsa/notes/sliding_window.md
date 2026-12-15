@@ -169,7 +169,7 @@ Only "**return all** permutations" (#46) means generating them → **backtrackin
 - I had solved this before without understanding it; with the pattern it clicked.
 
 ### Permutation in String (LeetCode #567) ✅ Dec 15
-**Code:** [`dsa/permutation_fsw.py`](../permutation_fsw.py)
+**Code:** [`dsa/sliding_window/permutation_fsw.py`](../sliding_window/permutation_fsw.py)
 - "Permutation of s1" = **same character counts** → never generate permutations.
 - "Substring" + same length as s1 → **fixed-size window** of `len(s1)`.
 - Same template as #3, but `if right - left + 1 == window` instead of `while`:
@@ -180,7 +180,7 @@ Only "**return all** permutations" (#46) means generating them → **backtrackin
 - Time **O(n)**, space **O(1)**: at most 26 keys (lowercase only), so each dict comparison is O(26).
 
 ### Longest Repeating Character Replacement (LeetCode #424) ✅ Dec 15
-**Code:** [`dsa/char_replacement.py`](../char_replacement.py)
+**Code:** [`dsa/sliding_window/char_replacement.py`](../sliding_window/char_replacement.py)
 - `k` = **budget of changes**: how many "wrong" letters a window may contain.
 - Changes needed = `window length - count of the most frequent letter`.
   Keep the most frequent letter, because that needs the fewest changes

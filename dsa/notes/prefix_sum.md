@@ -138,7 +138,7 @@ sliding window usually fails, so go for prefix sum + hashmap.
 ## 7. Problems
 
 ### Product of Array Except Self (LeetCode #238) ✅ Dec 13
-**Code:** [`dsa/product_except_self.py`](../product_except_self.py)
+**Code:** [`dsa/prefix_sum/product_except_self.py`](../prefix_sum/product_except_self.py)
 
 **Approach:** two lists of length `n`.
 - `prefix[i]`: product of everything left of i. Edge: `prefix[0] = 1`.

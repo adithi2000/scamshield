@@ -5,6 +5,9 @@ Pattern notes:
 - [Two pointers](two_pointers.md)
 - [Sliding window](sliding_window.md)
 - [Prefix sum](prefix_sum.md)
+- [Stack](stack.md)
+
+Solutions grouped by pattern: [../README.md](../README.md)
 
 ---
 

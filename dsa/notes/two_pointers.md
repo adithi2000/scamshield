@@ -184,7 +184,7 @@ duplicates came back → added the `left` skip ✅. Test with **duplicates and b
 not just the examples.
 
 ### Container With Most Water (LeetCode #11) ✅ Dec 13
-**Code:** [`dsa/container_water.py`](../container_water.py)
+**Code:** [`dsa/two_pointers/container_water.py`](../two_pointers/container_water.py)
 - Two pointers from both ends; the array is **not sorted**. The "move rule" comes from the formula (see §2).
 - `area = (right - left) * min(height[left], height[right])`; keep the best.
 - Move the **shorter** line. Equal heights → move either.
