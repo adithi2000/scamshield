@@ -147,3 +147,25 @@ No error is raised, just a wrong answer.
 | `True if x else False` | `bool(x)` |
 | `True if a == b else False` | `a == b` |
 | `True if m is not None else False` | `m is not None` |
+
+---
+
+## 10. Truthiness: empty things count as False
+
+Empty containers and zero are "falsy"; anything with content is "truthy":
+`[]`, `""`, `{}`, `set()`, `0`, `None` → False · `['(']`, `"a"`, `{1: 2}`, `5` → True
+
+```python
+stack = []
+not stack     # True  → "the stack is EMPTY"
+stack = ['(']
+not stack     # False → "the stack has something"
+```
+
+| Code | Read as |
+|---|---|
+| `if not stack:` | "if the stack is **empty**" |
+| `if stack:` | "if the stack **has something**" |
+
+Pythonic: write `if not stack:` instead of `if len(stack) == 0:`.
+⚠️ Careful with numbers: `if count:` is False when `count == 0`, which might be a valid value.

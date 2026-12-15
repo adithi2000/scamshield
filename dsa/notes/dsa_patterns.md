@@ -78,6 +78,23 @@ contiguous). Order: **constraints → examples → code**.
 In a live interview, **ask out loud** ("only lowercase? can it be empty? what if s1 is longer?").
 Interviewers expect clarifying questions; it's part of the test.
 
+### 1b. The "3 moments" check ⭐ (do it BEFORE coding; write 3 edge cases first)
+Most edge cases come from 3 moments in the code:
+
+**Start: tiny input?** empty · length 1 · the minimum the constraints allow.
+
+**During: before every operation, "what does this need to be safe?"**
+| Operation | Needs | Ask | Where it bit me |
+|---|---|---|---|
+| `stack.pop()` / `stack[-1]` | non-empty stack | "what if it's empty here?" | #20: `")"` |
+| `nums[i+1]` / `nums[i-1]` | index exists | "what at the first / last index?" | #238 |
+| `d[key]` | key exists | "what if it was never seen?" | |
+| `while …:` | a line that makes it False | "which line ends this loop?" | #424: no `left += 1` |
+| `if` inside a loop | the right thing compared | "can this ever be False?" | #11: compared indexes |
+
+**End: anything left over after the loop?** items still in the stack (`"(("`), the last
+window / group not counted yet, a `return` missing after the loop (→ `None` / `null`).
+
 ### 2. The usual suspects
 | Edge case | Example | Bug it catches |
 |---|---|---|
@@ -183,3 +200,4 @@ Ask: "what am I recomputing in the inner loop?"
 | 567 | Permutation in String | Sliding window (FIXED size) + dict of counts | O(n) / O(1) (≤26 keys) | permutation = same counts; del key at 0 before comparing; same template as #3 with if instead of while |
 | 128 | Longest Consecutive Sequence | Hashing (set) + "only start at the beginning" | O(n) / O(n) | skip n if n-1 in set (continue); stop counting at the first gap (break); loop over the set 🔁 |
 | 424 | Longest Repeating Character Replacement | Sliding window (variable) + dict of counts | O(n) / O(1) | valid ⇔ length - max count <= k; k = change budget; left += 1 in the while! |
+| 20 | Valid Parentheses (OA: warehouse robot) | Stack of open brackets | O(n) / O(n) | closer on empty stack → False; check empty at the END (outside the loop); null = no return hit |

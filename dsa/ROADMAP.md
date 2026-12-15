@@ -64,7 +64,7 @@ medium problems with them.
 ## Week 2 (Dec 17–23): Stack, Binary Search, Linked List, Trees
 
 ### Stack
-- [ ] ⭐ 20 Valid Parentheses
+- [x] ⭐ 20 Valid Parentheses
 - [ ] ⭐ 155 Min Stack
 - [ ] ⭐ 739 Daily Temperatures (monotonic stack)
 - [ ] ☆ 150 Evaluate Reverse Polish Notation

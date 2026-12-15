@@ -9,7 +9,7 @@ Each folder = one pattern. Each pattern has a note in `notes/`.
 | Two pointers | [notes/two_pointers.md](notes/two_pointers.md) | [#125 Valid Palindrome](two_pointers/valid_palindrome.py) · [#167 Two Sum II](two_pointers/two_sum_ii.py) · [#15 3Sum](two_pointers/three_sum.py) 🔁 · [#11 Container With Most Water](two_pointers/container_water.py) |
 | Sliding window | [notes/sliding_window.md](notes/sliding_window.md) | [#121 Best Time to Buy/Sell](sliding_window/best_time_stock.py) · [#3 Longest Substring](sliding_window/longest_substring.py) 🔁 · [#567 Permutation in String](sliding_window/permutation_fsw.py) · [#424 Char Replacement](sliding_window/char_replacement.py) |
 | Prefix sum | [notes/prefix_sum.md](notes/prefix_sum.md) | [#238 Product Except Self](prefix_sum/product_except_self.py) 🔁 |
-| Stack | [notes/stack.md](notes/stack.md) | (in progress) |
+| Stack | [notes/stack.md](notes/stack.md) | [#20 Valid Parentheses](stack/valid_parentheses.py) |
 
 **General notes** (Big-O, edge-case checklist, OA strategy, problem log):
 [notes/dsa_patterns.md](notes/dsa_patterns.md) · **Plan:** [ROADMAP.md](ROADMAP.md)
