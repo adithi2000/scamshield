@@ -101,6 +101,24 @@ removes `a`, `b`, `c`).
 Not sliding window: the elements don't need to be next to each other (→ hashing,
 two pointers on sorted data, DP).
 
+### ⚠️ Scary word: "permutation" / "anagram" inside a string
+"Does s2 contain a **permutation** of s1?" (#567), "find all **anagrams** of p in s" (#438)
+- **Don't generate permutations** (n! of them). A permutation = **same character counts**.
+  So "is it a permutation?" → "are the counts equal?" (#242 idea).
+- "**substring**" → contiguous → window.
+- A permutation has the **same length** as s1 → **fixed-size** window of `len(s1)`.
+- → **Fixed-size sliding window + dict of counts**: each step adds 1 char on the right,
+  removes 1 on the left, then compares counts.
+
+Only "**return all** permutations" (#46) means generating them → **backtracking** (week 4).
+"Does one exist / count them" → compare counts, never generate.
+
+**Checklist for a new problem:**
+1. Contiguous part? → window
+2. Size fixed or changing? → fixed: slide by 1; changing: grow/shrink
+3. What do I need to know about the window? → set / dict / running number
+4. Does a scary word reduce to something simpler? (permutation → same counts)
+
 ---
 
 ## 5. What to keep in memory for the window
@@ -146,3 +164,14 @@ two pointers on sorted data, DP).
   Space: the set holds at most one of each distinct character → O(min(n, alphabet size)).
 - Tricky tests: `"dvdf"` → 3, `"abba"` → 2, `" "` → 1 (a space is a character), `""` → 0.
 - I had solved this before without understanding it; with the pattern it clicked.
+
+### Permutation in String (LeetCode #567) ✅ Dec 15
+**Code:** [`dsa/permutation_fsw.py`](../permutation_fsw.py)
+- "Permutation of s1" = **same character counts** → never generate permutations.
+- "Substring" + same length as s1 → **fixed-size window** of `len(s1)`.
+- Same template as #3, but `if right - left + 1 == window` instead of `while`:
+  check counts → remove `s2[left]` → `left += 1`.
+- **Trap:** `{'a': 0, 'b': 1} != {'b': 1}`. **Delete** the key when its count hits 0
+  (or use `Counter` for both sides, which ignores zero counts when compared, Python 3.10+).
+- `len(s1) > len(s2)` needs no special case: the window never fills → `False`.
+- Time **O(n)**, space **O(1)**: at most 26 keys (lowercase only), so each dict comparison is O(26).

@@ -65,6 +65,15 @@ Before coding (and again before submitting), go through this checklist **out lou
 - **Max size** → which complexity is allowed (n = 3000 → O(n²) is fine, O(n³) isn't;
   n = 10⁵ → you need about O(n log n) or better)
 - Is the input **sorted**? Are values **unique**? (If it doesn't say, assume **not**.)
+- **Which characters?** "lowercase English letters" → only 26 kinds (a fixed-size count array works);
+  no spaces, digits or uppercase to worry about.
+- **Two inputs?** Can one be longer than the other (#567: `len(s1) > len(s2)` → `False`)?
+
+**When the problem feels "too simple, I have to assume everything":** the answers are in the
+**constraints box** + the **examples** (e.g. #567's `"eidboaoo"` → False shows the letters must be
+contiguous). Order: **constraints → examples → code**.
+In a live interview, **ask out loud** ("only lowercase? can it be empty? what if s1 is longer?").
+Interviewers expect clarifying questions; it's part of the test.
 
 ### 2. The usual suspects
 | Edge case | Example | Bug it catches |
@@ -109,3 +118,4 @@ This applies at work too: before calling a task "done", ask
 | 3 | Longest Substring Without Repeating Characters | Sliding window (variable) + set | O(n) / O(min(n, alphabet)) | check the set before adding; shrink from the left 🔁 |
 | 238 | Product of Array Except Self | Prefix + suffix product | O(n) / O(n) | both exclude i; edges = 1; look back (i-1), not forward 🔁 |
 | 11 | Container With Most Water | Two pointers (opposite ends, unsorted) | O(n) / O(1) | move the SHORTER line; compare heights, not indexes; width = right - left |
+| 567 | Permutation in String | Sliding window (FIXED size) + dict of counts | O(n) / O(1) (≤26 keys) | permutation = same counts; del key at 0 before comparing; same template as #3 with if instead of while |

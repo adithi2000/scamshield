@@ -54,7 +54,7 @@ medium problems with them.
 - [x] ⭐ 121 Best Time to Buy and Sell Stock
 - [x] ⭐ 3 Longest Substring Without Repeating Characters
 - [ ] ☆ 424 Longest Repeating Character Replacement
-- [ ] ☆ 567 Permutation in String
+- [x] ☆ 567 Permutation in String
 
 **Revision day (Dec 16):** redo 🔁 1, 49, 15, 3 from scratch without notes.
 
