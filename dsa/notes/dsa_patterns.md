@@ -102,6 +102,52 @@ This applies at work too: before calling a task "done", ask
 
 ---
 
+## 6. Online assessments (OA): the pattern is hidden in a story ⭐
+
+LeetCode says "subarray", "anagram", "sorted". OA questions say "a delivery truck", "server logs",
+"a shopkeeper's prices". **Same patterns, disguised.** Process for every OA question:
+
+### Step 1: Translate the story into plain data (2–3 min, on paper)
+Strip the story. Write one line: **"Given ___ (array / string / grid / pairs), find ___ (max / count / yes-no)."**
+| Story says… | Usually means… |
+|---|---|
+| "consecutive days / minutes / houses", "a continuous period" | contiguous subarray → **sliding window / prefix sum** |
+| "pairs of people / items that…" | **hashing** or **sort + two pointers** |
+| "find the minimum capacity / speed / days so that…" | **binary search on the answer** |
+| "the next day with a higher price", "undo", "nested", "brackets" | **stack** |
+| "top k", "k cheapest", "process in order of priority" | **heap** |
+| "network", "friends of friends", "grid of cells", "dependencies" | **graph BFS / DFS** |
+| "number of ways", "minimum cost to reach" | **DP** |
+
+### Step 2: Read the constraints → they tell you the complexity
+| n up to… | Needed |
+|---|---|
+| ~20 | exponential is ok (try all subsets) |
+| ~1,000–3,000 | O(n²) is ok, **brute force may pass** |
+| ~10⁵–10⁶ | O(n) or O(n log n) → you need a pattern |
+
+### Step 3: Write the brute force FIRST, and submit it
+- OAs usually score **hidden test cases** separately. A correct brute force often passes the
+  small tests = **partial marks**. A clever solution that doesn't work = **zero**.
+- The brute force also tells you **what is repeated** (that's where the pattern hides).
+
+### Step 4: Optimise only the repeated work
+Ask: "what am I recomputing in the inner loop?"
+- re-summing a range → prefix sum / sliding window
+- re-searching a list → set / dict
+- re-scanning for something bigger/smaller → stack / sort
+- trying every answer value → binary search on the answer
+
+### Step 5: Time management
+- Read **all** questions first; start with the easiest.
+- Stuck for 15 min → submit the brute force, move on, come back later.
+- Before final submit: run the edge cases (§5).
+
+> Brute force is not failure. It's step 3 of the process. The skill is going from
+> brute force → "what's repeated?" → pattern.
+
+---
+
 ## Problem log
 
 | # | Problem | Pattern | Best Time / Space | Key insight |
