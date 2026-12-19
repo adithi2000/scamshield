@@ -133,7 +133,23 @@ i=1: last 4 papers, weakest 1 → 1 ≥ 4? ❌
 i=2: last 3 papers, weakest 3 → 3 ≥ 3? ✅ → h = n - i = 3   (first ✅ = biggest h → stop)
 ```
 - **No ✅ at all** (e.g. `[0, 0, 0]`) → answer 0.
-- Binary search version: find the **first i** with `C[i] >= n - i`, answer `n - i` (Template 2 shape).
+
+**Binary search version, O(log n):** find the **first i** with `C[i] >= n - i` (Template 2).
+Why it flips only once: as i moves right, `C[i]` grows (sorted) and `n - i` shrinks → once ✅, always ✅.
+`mid` is **the index being tested**, not the answer.
+```python
+lo, hi = 0, n            # hi = n, not n-1: lo ends at n when there's no ✅ → n - n = 0, no special if
+while lo < hi:
+    mid = (lo + hi) // 2
+    if C[mid] >= n - mid:
+        hi = mid         # mid might be the first ✅, keep it
+    else:
+        lo = mid + 1     # mid fails → the first ✅ is to the right
+return n - lo            # lo = the first ✅ index → h = n - lo
+```
+Trace `[0,1,3,5,6]`: lo=0,hi=5 → mid=2 ✅ hi=2 → mid=1 ❌ lo=2 → stop → 5 − 2 = **3**.
+
+**3 versions:** brute force O(n²) → walk O(n) → binary search O(log n).
 
 **In my own words (how it finally clicked):**
 1. If my **least** is `C[i]` (the weakest paper in the group from i to the end),
