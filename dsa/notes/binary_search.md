@@ -135,5 +135,15 @@ i=2: last 3 papers, weakest 3 → 3 ≥ 3? ✅ → h = n - i = 3   (first ✅ = 
 - **No ✅ at all** (e.g. `[0, 0, 0]`) → answer 0.
 - Binary search version: find the **first i** with `C[i] >= n - i`, answer `n - i` (Template 2 shape).
 
+**In my own words (how it finally clicked):**
+1. If my **least** is `C[i]` (the weakest paper in the group from i to the end),
+2. how many papers do I have with **at least** `C[i]` citations? → **`n - i`** (everything from i to the end).
+3. The "at least" check: is my least (`C[i]`) **at least** how many papers I have (`n - i`)? → **`C[i] >= n - i`**
+4. If yes → I have `n - i` papers, each with at least `n - i` citations → **h = `n - i` works** ✅
+
+```
+[0, 1, 3, 5, 6], i = 2:  least = C[2] = 3 · how many from here = n - i = 3 · 3 >= 3 ✅ → h = 3
+```
+
 **Memory line:** **`n - i` = the h being tested; `C[i]` = the weakest paper, which must reach h.**
 **General trick:** in a **sorted** list, "how many are ≥ the item at i?" = **`n - i`**.
