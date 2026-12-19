@@ -77,6 +77,89 @@ order matters **and** only the latest counts → **stack**.
 
 ---
 
+## 3b. Monotonic stack: "next greater / smaller element" ⭐ (common in OAs)
+
+**Story clues:** "for each day, how many days until a **warmer** day / a **higher** price?",
+"the **next** taller building to the right", "the nearest smaller value".
+
+**Brute force:** for each i, scan right until you find something bigger → **O(n²)**.
+
+**Idea:** keep a stack of items that are **still waiting** for their answer.
+When a new item arrives, it **is** the answer for every waiting item that's smaller than it,
+so pop those (and record their answer). Then the new item waits too.
+The stack is always ordered (e.g. decreasing from bottom to top), hence "monotonic".
+
+```python
+answer = [0] * n                 # default when nothing greater ever comes
+stack = []                       # holds INDEXES (so we can compute distances / write answers)
+for i in range(n):
+    while stack and nums[i] > nums[stack[-1]]:   # new item beats the waiting top
+        j = stack.pop()
+        answer[j] = i - j        # (or nums[i], depending on what's asked)
+    stack.append(i)              # i now waits for its own answer
+# whatever is left in the stack never found a greater item → keeps the default
+```
+
+**Why O(n):** each index is pushed once and popped at most once (amortised, like 3Sum's skip loop).
+
+**Decide 3 things:** store **indexes** or values? Pop on `>` or `>=` (are ties "greater")?
+What's the default for items left in the stack at the end?
+
+Problem: #739 Daily Temperatures (do it after Fish).
+
+---
+
+## 3c. Collision / cancellation problems ⭐
+
+**Story clues:** things moving in **two directions** that **meet, fight or cancel**:
+fish eating each other (Codility Fish), asteroids exploding (#735), cars, people in a corridor,
+"remove adjacent pairs" (#1047), "cancel out" matching items.
+
+**What the stack holds:** the **survivors so far**: things that have been processed and are
+still alive, **waiting** in case a later item crashes into them.
+
+**The shape of the solution:**
+1. Go through the items **left → right**.
+2. A new item looks at the **top** of the stack (the most recent survivor), because that's the one
+   it would meet **first**.
+3. A **fight loop** (`while`): as long as the newcomer and the top actually meet,
+   decide who loses; the loser disappears (pop the top, or the newcomer dies and the loop stops).
+4. If the newcomer is still alive at the end of the loop → push it (it's now a survivor).
+5. The answer is usually built from **what's left in the stack** (+ anything you counted separately).
+
+**Questions to answer for each problem (write them down before coding):**
+- **Which pairs ever meet?** (Directions matter: two items moving the same way never meet,
+  and items moving **apart** never meet. Work out which order + directions = a meeting.)
+- Who wins a fight? What about a **tie** (both disappear? neither?)
+- Does every item need to go on the stack, or only the ones that can still meet someone later?
+- What's the final answer: the stack's size, its contents, or a separate counter?
+
+**Traps:** the `while` must check `stack` is non-empty **and** that the two actually meet;
+the newcomer may need a "still alive?" flag; don't forget items that were never pushed but survived.
+
+**⚠️ What confused me in Fish: two questions mixed into one.** Keep them **separate**:
+1. **Do they MEET?** → only direction + order. (Only `→` on the left with `←` on the right meet;
+   same direction never meet; `←` then `→` move apart.)
+2. **Who SURVIVES the meeting?** → only size.
+
+```
+alive = True
+while stack and (top is →) and (new is ←):     # question 1 only: do they meet?
+    if new is bigger:                           # question 2 only: who survives?
+        pop the top                             # top dies; keep fighting the next one
+    else:
+        alive = False                           # new dies
+        break                                   # break, NOT continue (continue = infinite loop)
+if alive:
+    push new
+```
+General lesson: a **"whether"** (does it happen?) and a **"what"** (what happens then?) go in
+**separate checks**, never in one condition.
+
+> Fill in after solving Fish, in my own words: which directions meet, and what my stack held.
+
+---
+
 ## 4. Common bugs
 
 - **Popping or peeking an empty stack** → `IndexError`.

@@ -6,6 +6,7 @@ Pattern notes:
 - [Sliding window](sliding_window.md)
 - [Prefix sum](prefix_sum.md)
 - [Stack](stack.md)
+- [Binary search](binary_search.md)
 
 Solutions grouped by pattern: [../README.md](../README.md)
 
@@ -178,6 +179,39 @@ Ask: "what am I recomputing in the inner loop?"
 
 > Brute force is not failure. It's step 3 of the process. The skill is going from
 > brute force → "what's repeated?" → pattern.
+
+---
+
+## 7. Modulo `%`: the cyclic trick ⭐
+
+`a % n` = the **remainder** after dividing a by n. Its results always **cycle** through `0 … n-1`:
+
+```
+a:      0 1 2 3 4 | 5 6 7 8 9 | 10 11 …
+a % 5:  0 1 2 3 4 | 0 1 2 3 4 |  0  1 …
+        1st lap     2nd lap     3rd lap
+```
+Every n steps you're back at the start, so only the **leftover steps after full laps** matter.
+That's exactly what the remainder is. **Indices of a circle = remainders.**
+
+**Clock example:** 10 o'clock + 5 hours = `(10 + 5) % 12 = 3`.
+
+### Where it's used
+| Need | Use | Example |
+|---|---|---|
+| wrap an index around a circular list | `(i + k) % n` | Codility CyclicRotation |
+| k bigger than the length (k full laps are useless) | `k % n` | rotate by 1,000,000 → only `k % n` steps matter |
+| even / odd | `x % 2 == 0` | |
+| last digit / last bit | `x % 10`, `x % 2` (then `x // 10`, `x // 2` to drop it) | BinaryGap (bits right → left) |
+| "every k-th item" | `i % k == 0` | |
+| repeat a pattern | `pattern[i % len(pattern)]` | |
+
+### ⚠️ Traps
+- **Brackets:** `%` binds like `*` and `/`, tighter than `+`.
+  `i + k % n` = `i + (k % n)` ❌ · `(i + k) % n` ✅ shift first, then wrap.
+- **`% 0` crashes** (`ZeroDivisionError`): an empty list has `n = 0`. Check for it first.
+- **Negative numbers:** in Python, `-1 % 5 = 4` (always in `0 … n-1`), which is handy for moving
+  **left** around a circle: `(i - k) % n`. (Java/C++ give `-1` instead, so careful if you switch languages.)
 
 ---
 
