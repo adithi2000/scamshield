@@ -11,6 +11,9 @@ Each folder = one pattern. Each pattern has a note in `notes/`.
 | Prefix sum | [notes/prefix_sum.md](notes/prefix_sum.md) | [#238 Product Except Self](prefix_sum/product_except_self.py) 🔁 |
 | Stack | [notes/stack.md](notes/stack.md) | [#20 Valid Parentheses](stack/valid_parentheses.py) |
 | Binary search | [notes/binary_search.md](notes/binary_search.md) | (in progress) |
+| Codility practice | [REVISION.md](REVISION.md) | [BinaryGap](codility/binary_gap.py) · [CyclicRotation](codility/cyclic_rotation.py) · [OddOccurrences](codility/odd_occurrences.py) · [Fish](codility/fish.py) |
+
+**Quick revision (phone):** [REVISION.md](REVISION.md)
 
 **General notes** (Big-O, edge-case checklist, OA strategy, problem log):
 [notes/dsa_patterns.md](notes/dsa_patterns.md) · **Plan:** [ROADMAP.md](ROADMAP.md)
