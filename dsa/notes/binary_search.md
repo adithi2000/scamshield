@@ -88,4 +88,52 @@ Time: **O(n · log(range))**: log(range) guesses, each `works()` costs O(n).
 ---
 
 ## 6. Problems
-- (fill in as you solve)
+
+### Impact Score (OA story) = H-Index II (LeetCode #275) 🔁 Dec 19
+🔗 https://leetcode.com/problems/h-index-ii/
+
+**Task:** citations `C` in **non-decreasing** order. Find the **largest h** such that there are
+**at least h papers** with **at least h citations each**.
+
+**Why it's confusing:** the same number h plays **two roles**:
+- "at least **h** papers" → **how many** (a count)
+- "with at least **h** citations each" → **how big** (a minimum value)
+
+**Check one guess h in two steps:** (1) which papers have ≥ h citations? (2) is their count ≥ h?
+`[0, 1, 3, 5, 6]`: h = 3 → papers 3, 5, 6 → 3 papers → 3 ≥ 3 ✅ · h = 4 → 5, 6 → 2 ≥ 4? ❌
+The answers flip only once: ✅ ✅ ✅ ❌ ❌ → the answer is the **last ✅** (binary search signal).
+
+**Brute force, O(n²):**
+```python
+best = 0
+for h in range(len(C) + 1):                  # + 1: h = n must be tried ([10,10,10,10] → 4)
+    count = len([c for c in C if c >= h])    # compare with the GUESS h, not with C[j]
+    if count >= h:                           # "at least h papers"
+        best = h                             # store h, not the count
+return best
+```
+
+**Optimised, O(n) (or O(log n) with binary search): use the sorting**
+- In a sorted list, the number of items at or to the right of index `i` is **`n - i`**.
+  Those are the biggest items, and they're all ≥ `C[i]`. → **Counting becomes one subtraction.**
+- `C[i]` is the **weakest** paper in that group. If the weakest reaches h, all of them do
+  (ride rule: if the shortest person in a sorted line is tall enough, everyone is).
+
+| | Brute force | Optimised |
+|---|---|---|
+| loop over | guesses **h** = 0 … n | indexes **i** = 0 … n-1 |
+| the guess h is | the loop value | **`n - i`** (group size = the last n-i papers) |
+| "how many have ≥ h" | counted with a loop | **`n - i`**, free |
+| "each has ≥ h" | filter `c >= h` | the weakest one: **`C[i] >= n - i`** |
+
+```
+C:      0   1   3   5   6        n = 5
+i=0: last 5 papers, weakest 0 → 0 ≥ 5? ❌
+i=1: last 4 papers, weakest 1 → 1 ≥ 4? ❌
+i=2: last 3 papers, weakest 3 → 3 ≥ 3? ✅ → h = n - i = 3   (first ✅ = biggest h → stop)
+```
+- **No ✅ at all** (e.g. `[0, 0, 0]`) → answer 0.
+- Binary search version: find the **first i** with `C[i] >= n - i`, answer `n - i` (Template 2 shape).
+
+**Memory line:** **`n - i` = the h being tested; `C[i]` = the weakest paper, which must reach h.**
+**General trick:** in a **sorted** list, "how many are ≥ the item at i?" = **`n - i`**.

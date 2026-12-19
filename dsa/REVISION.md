@@ -53,6 +53,10 @@ For each problem: **pattern → key idea → trap**. Code is in the pattern fold
 - **On the answer** ("minimum X such that…"): `lo, hi` = smallest / largest possible answer;
   `while lo < hi`: `works(mid)` → `hi = mid` else `lo = mid + 1`; return `lo`.
 - Spot it: "sorted / non-decreasing" or "minimum/maximum X such that" + a huge value range.
+- **Sorted trick:** "how many items are ≥ the item at i?" = **`n - i`** (no counting loop).
+- **H-Index II / Impact Score (#275):** largest h with "at least h items, each ≥ h".
+  Brute: for each h, count `c >= h`, keep h if `count >= h`. Fast: first i with **`C[i] >= n - i`** → h = `n - i`
+  (`n - i` = the h tested, `C[i]` = the weakest item, which must reach h).
 
 ---
 
