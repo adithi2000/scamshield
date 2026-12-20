@@ -66,7 +66,7 @@ medium problems with them.
 ### Stack
 - [x] ⭐ 20 Valid Parentheses
 - [ ] ⭐ 155 Min Stack
-- [ ] ⭐ 739 Daily Temperatures (monotonic stack)
+- [x] ⭐ 739 Daily Temperatures (monotonic stack)
 - [ ] ☆ 150 Evaluate Reverse Polish Notation
 
 ### Binary Search
@@ -74,7 +74,7 @@ medium problems with them.
 - [ ] ⭐ 35 Search Insert Position
 - [ ] ⭐ 153 Find Minimum in Rotated Sorted Array
 - [ ] ☆ 33 Search in Rotated Sorted Array
-- [ ] ☆ 875 Koko Eating Bananas (binary search on the answer)
+- [x] ☆ 875 Koko Eating Bananas (binary search on the answer)
 
 ### Linked List
 - [ ] ⭐ 206 Reverse Linked List

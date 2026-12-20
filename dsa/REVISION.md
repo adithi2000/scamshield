@@ -42,6 +42,16 @@ For each problem: **pattern → key idea → trap**. Code is in the pattern fold
 |---|---|---|---|
 | 20 | Valid Parentheses | push openers; closer: **empty → False**, top doesn't match → False, else pop | at the **end**: valid only if the stack is empty |
 
+| 739 | Daily Temperatures | **monotonic stack** of waiting **indexes**; new day beats the top → pop, `answer[j] = i - j`; then push i | `>` not `>=` (equal isn't warmer); leftovers stay 0 |
+| CO | Fish | **collision**: stack of survivors; fight only when top is → (1) and new is ← (0); bigger wins | `break` not `continue`; reset `alive = True` per fish; `while stack and …` |
+
+**Stack vs two pointers vs dict:** many items **waiting at once** → stack · 2 positions + a rule for which end to drop → two pointers · "seen it? / counts", order doesn't matter → dict.
+
+## Sorting
+| # | Problem | Key idea | Trap |
+|---|---|---|---|
+| CO | MaxProductOfThree | sort once; max(last 3, first 2 × last 1) | two negatives make a positive; first 3 never helps |
+
 ## Maths / modulo
 | # | Problem | Key idea | Trap |
 |---|---|---|---|
@@ -53,6 +63,11 @@ For each problem: **pattern → key idea → trap**. Code is in the pattern fold
 - **On the answer** ("minimum X such that…"): `lo, hi` = smallest / largest possible answer;
   `while lo < hi`: `works(mid)` → `hi = mid` else `lo = mid + 1`; return `lo`.
 - Spot it: "sorted / non-decreasing" or "minimum/maximum X such that" + a huge value range.
+- **Courier / #875 Koko (on the answer):** search **k** (not the list): `lo = 1`, `hi = max(piles)`;
+  works(k) = `sum(ceil(p / k)) <= h` → `hi = mid`, else `lo = mid + 1`; return `lo`.
+  Traps: **ceil, not round**; `while lo < hi` with `hi = mid` (`<=` → infinite loop); don't look for "== h".
+- **TapeEquilibrium (prefix sum):** total once; running `left`; `right = total - left`; P from **1 to N-1**;
+  min starts at `float('inf')` (never `int(inf)`).
 - **Sorted trick:** "how many items are ≥ the item at i?" = **`n - i`** (no counting loop).
 - **H-Index II / Impact Score (#275):** largest h with "at least h items, each ≥ h".
   Brute: for each h, count `c >= h`, keep h if `count >= h`. Fast: first i with **`C[i] >= n - i`** → h = `n - i`

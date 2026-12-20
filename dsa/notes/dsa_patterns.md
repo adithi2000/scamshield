@@ -235,3 +235,5 @@ That's exactly what the remainder is. **Indices of a circle = remainders.**
 | 128 | Longest Consecutive Sequence | Hashing (set) + "only start at the beginning" | O(n) / O(n) | skip n if n-1 in set (continue); stop counting at the first gap (break); loop over the set 🔁 |
 | 424 | Longest Repeating Character Replacement | Sliding window (variable) + dict of counts | O(n) / O(1) | valid ⇔ length - max count <= k; k = change budget; left += 1 in the while! |
 | 20 | Valid Parentheses (OA: warehouse robot) | Stack of open brackets | O(n) / O(n) | closer on empty stack → False; check empty at the END (outside the loop); null = no return hit |
+| 739 | Daily Temperatures (OA: weather station) | Monotonic stack of waiting indexes | O(n) / O(n) | new day answers the waiting days it beats (while); store indexes; > not >= |
+| 875 | Koko Eating Bananas (OA: night-shift courier) | Binary search on the ANSWER | O(n log max) / O(1) | lo=1, hi=max(piles); works(k)= sum(ceil(p/k)) <= h; ceil not round; while lo < high with high = mid |
