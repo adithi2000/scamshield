@@ -13,7 +13,7 @@ Each folder = one pattern. Each pattern has a note in `notes/`.
 | Binary search | [notes/binary_search.md](notes/binary_search.md) | (in progress) |
 | Codility practice | [REVISION.md](REVISION.md) | [BinaryGap](codility/binary_gap.py) · [CyclicRotation](codility/cyclic_rotation.py) · [OddOccurrences](codility/odd_occurrences.py) · [Fish](codility/fish.py) |
 
-**Quick revision (phone):** [REVISION.md](REVISION.md)
+**Quick revision (phone):** [REVISION.md](REVISION.md) · **OA day:** [OA_CHECKLIST.md](OA_CHECKLIST.md)
 
 **General notes** (Big-O, edge-case checklist, OA strategy, problem log):
 [notes/dsa_patterns.md](notes/dsa_patterns.md) · **Plan:** [ROADMAP.md](ROADMAP.md)
